@@ -60,7 +60,7 @@
 
 <body>
   <h1>Informativa sulla Privacy</h1>
-  <p><strong>Ultimo aggiornamento:</strong> 19 novembre 2026</p>
+  <p><strong>Ultimo aggiornamento:</strong> 27 novembre 2026</p>
   <p><strong>Titolare del trattamento:</strong> Simone Santini &ndash; <a href="mailto:info@svvfapp.com">info@svvfapp.com</a></p>
 
   <h2>1. Introduzione</h2>
@@ -73,7 +73,7 @@
 
   <h3>2.1 Dati inseriti manualmente dall'utente</h3>
   <ul>
-    <li>Dati personali: nome, cognome, email, ruolo, carriera, grado.</li>
+    <li>Dati personali: nome, cognome, ruolo, carriera, grado. Fino alla versione 3.4 l'App chiedeva anche un indirizzo email: se lo avevi inserito, resta salvato.</li>
     <li>Informazioni relative agli eventi: titolo, note, luogo, orari, importi, turni.</li>
     <li>Preferenze e impostazioni personali dell'applicazione (ferie, banca ore, visualizzazione).</li>
     <li>Foto profilo (opzionale), ridimensionata e salvata sul dispositivo; con la sincronizzazione attiva viene copiata, insieme alle altre impostazioni, nel tuo iCloud (iOS) o nel tuo account su Google Firebase (Android).</li>
@@ -96,8 +96,8 @@
   </p>
 
   <h3>2.3 Dati gestiti tramite servizi cloud</h3>
-  <p><strong>iOS:</strong> SVVF utilizza <strong>Apple iCloud</strong> (CloudKit e NSUbiquitousKeyValueStore) per sincronizzare eventi, configurazioni e impostazioni tra i dispositivi Apple dell'utente. I dati restano nel database privato iCloud associato all'ID Apple dell'utente.</p>
-  <p><strong>Android:</strong> SVVF utilizza <strong>Google Firebase</strong> (Authentication e Firestore) per la sincronizzazione cloud. L'accesso avviene tramite Google Sign-In ed è facoltativo. Senza login, eventi e impostazioni restano esclusivamente sul dispositivo. I dati sincronizzati sono archiviati su Firebase Firestore sotto l'account Google dell'utente. Gli eventuali allegati degli eventi (foto e documenti) sono archiviati su <strong>Firebase Storage</strong>, in un'area riservata all'account dell'utente, per poterli aprire anche dagli altri dispositivi.</p>
+  <p><strong>iOS:</strong> SVVF utilizza <strong>Apple iCloud</strong> (CloudKit e NSUbiquitousKeyValueStore) per sincronizzare eventi, configurazioni e impostazioni tra i dispositivi Apple dell'utente. I dati restano nel database privato iCloud associato all'ID Apple dell'utente. Se crei un account SVVF (punto 2.6), nella versione 3.5 l'account contiene solo i dati dell'accesso e del profilo: eventi, configurazioni e impostazioni restano su iCloud.</p>
+  <p><strong>Android:</strong> SVVF utilizza <strong>Google Firebase</strong> (Authentication e Firestore) per la sincronizzazione cloud. La sincronizzazione richiede l'account SVVF (punto 2.6) ed è facoltativa. Senza account, eventi e impostazioni restano esclusivamente sul dispositivo. I dati sincronizzati sono archiviati su Firebase Firestore sotto il tuo account SVVF. Gli eventuali allegati degli eventi (foto e documenti) sono archiviati su <strong>Firebase Storage</strong>, in un'area riservata all'account dell'utente, per poterli aprire anche dagli altri dispositivi.</p>
 
   <h3>2.4 Dati dal Calendario Apple (solo iOS)</h3>
   <p>
@@ -109,12 +109,30 @@
     L'App (iOS e Android) utilizza <strong>Firebase Crashlytics</strong> per raccogliere automaticamente informazioni sugli arresti anomali dell'app (crash report), per esempio il punto del codice in cui si è verificato l'errore, l'ultima schermata aperta, la versione dell'app, il modello del dispositivo e la versione del sistema operativo, con un identificativo casuale dell'installazione. Non sono collegate al tuo account SVVF, al tuo nome o alla tua email e vengono utilizzate esclusivamente per migliorare la stabilità dell'app.
   </p>
   <p>
-    <strong>Statistiche d'uso (Android).</strong> L'App utilizza Google Analytics for Firebase per ottenere statistiche aggregate sull'uso dell'app, per esempio: quante persone la usano, quante volte e per quanto tempo, quali schermate vengono aperte, versione dell'app e del sistema operativo, paese e regione approssimativi. La posizione approssimativa è ricavata da Google dall'indirizzo IP, che non viene conservato; l'App non usa la posizione del dispositivo. Ogni installazione ha un identificativo casuale, non collegato al tuo account SVVF, al tuo nome o alla tua email. Fino alla versione 3.4 la libreria di Google può leggere anche l'identificativo pubblicitario del dispositivo (ID pubblicità); dalla versione 3.5 non lo legge più. L'App non mostra pubblicità e le statistiche non servono a profilarti né a mostrarti annunci personalizzati.
+    <strong>Statistiche d'uso (iOS e Android).</strong> L'App utilizza Google Analytics for Firebase per ottenere statistiche aggregate sull'uso dell'app, per esempio: quante persone la usano, quante volte e per quanto tempo, quali schermate vengono aperte, versione dell'app e del sistema operativo, paese e regione approssimativi. La posizione approssimativa è ricavata da Google dall'indirizzo IP, che non viene conservato; l'App non usa la posizione del dispositivo. Ogni installazione ha un identificativo casuale, non collegato al tuo account SVVF, al tuo nome o alla tua email. Su iOS le statistiche ci sono dalla versione 3.5. L'App non usa l'identificativo pubblicitario del dispositivo (ID pubblicità); su Android le versioni fino alla 3.4 permettevano alla libreria di Google di leggerlo. Puoi spegnere le statistiche in qualsiasi momento con «Statistiche d'uso» in Impostazioni → Aiuto &amp; Informazioni: la scelta vale per quel dispositivo. L'App non mostra pubblicità e le statistiche non servono a profilarti né a mostrarti annunci personalizzati.
+  </p>
+
+  <h3>2.6 Account SVVF (facoltativo)</h3>
+  <p>
+    Dalla versione 3.5 puoi creare un account SVVF con «Continua con Apple», «Continua con Google» o «Continua con Email», oppure usare l'App senza account («Continua senza account»).
+  </p>
+  <p>
+    L'account è gestito da <strong>Google Firebase Authentication</strong> e contiene nome, indirizzo email, metodo di accesso e un identificativo dell'account. Se entri con Apple e scegli «Nascondi la mia email», l'indirizzo è quello nascosto fornito da Apple.
+  </p>
+  <p>
+    Nel profilo dell'account, su Firebase Firestore, l'App salva anche una copia di nome, cognome, ruolo, carriera e grado dei Dati Personali, insieme al metodo di accesso. Nessun altro utente può vederla: servirà alle funzioni di condivisione previste nei prossimi aggiornamenti.
+  </p>
+  <p>
+    Con l'accesso tramite email la password è verificata da Firebase Authentication, che la conserva in forma protetta; l'App non la salva. Da noreply@mail.svvfapp.com ricevi le mail per confermare l'indirizzo e per scegliere una nuova password.
+  </p>
+  <p>
+    Puoi uscire dall'account o eliminarlo in qualsiasi momento da Impostazioni → Account SVVF. Con «Elimina account» vengono cancellati l'account e i dati salvati nel cloud di Firebase; i dati sul dispositivo e su iCloud restano (vedi la pagina <a href="cancellazione-account.html">Cancellazione dell'account</a>).
   </p>
 
   <h2>3. Finalità del trattamento</h2>
   <ul>
     <li>Mostrare e gestire gli eventi del calendario dell'utente.</li>
+    <li>Permetterti di accedere con l'account SVVF, se lo crei, e di ritrovare i tuoi dati.</li>
     <li>Sincronizzare gli eventi con i servizi cloud (iCloud o Firebase) e Google Calendar, se attivati dall'utente.</li>
     <li>Generare report e statistiche (PDF) per uso personale dell'utente.</li>
     <li>Garantire il corretto funzionamento e la personalizzazione dell'esperienza d'uso.</li>
@@ -127,12 +145,13 @@
     Per le funzioni dell'app, il trattamento dei dati si basa sul <strong>consenso esplicito dell'utente</strong>, espresso durante:
   </p>
   <ul>
-    <li>L'autorizzazione OAuth per Google Calendar e Google Sign-In.</li>
+    <li>L'autorizzazione OAuth per Google Calendar e l'accesso con Google o con Apple.</li>
+    <li>La creazione dell'account SVVF, che è facoltativa.</li>
     <li>La concessione dei permessi del sistema operativo (vedi il punto 9).</li>
     <li>L'utilizzo volontario delle funzionalità di sincronizzazione cloud.</li>
   </ul>
   <p>
-    Per i rapporti sugli arresti anomali e per le statistiche d'uso la base giuridica è il legittimo interesse del titolare a mantenere l'app funzionante e a migliorarla (art. 6, par. 1, lett. f del GDPR). I dati sono ridotti al minimo, sono legati solo a un identificativo casuale dell'installazione e non sono usati per pubblicità o profilazione. Puoi opporti in qualsiasi momento scrivendo a <a href="mailto:info@svvfapp.com">info@svvfapp.com</a>. Poiché questi dati non sono collegati al tuo nome né alla tua email, si possono fermare solo dal dispositivo: dalla versione 3.5 le statistiche d'uso si spengono con &laquo;Statistiche d'uso&raquo; in Impostazioni → Aiuto &amp; Informazioni; fino ad allora, e per i rapporti sugli arresti anomali, disinstallando l'app.
+    Per i rapporti sugli arresti anomali e per le statistiche d'uso la base giuridica è il legittimo interesse del titolare a mantenere l'app funzionante e a migliorarla (art. 6, par. 1, lett. f del GDPR). I dati sono ridotti al minimo, sono legati solo a un identificativo casuale dell'installazione e non sono usati per pubblicità o profilazione. Puoi opporti in qualsiasi momento scrivendo a <a href="mailto:info@svvfapp.com">info@svvfapp.com</a>. Poiché questi dati non sono collegati al tuo nome né alla tua email, si possono fermare solo dal dispositivo: le statistiche d'uso si spengono con «Statistiche d'uso» in Impostazioni → Aiuto &amp; Informazioni, i rapporti sugli arresti anomali solo disinstallando l'app.
   </p>
 
   <h2>5. Conservazione e gestione dei dati</h2>
@@ -145,7 +164,7 @@
     <tr>
       <td>iOS</td>
       <td>UserDefaults, file system (allegati)</td>
-      <td>Apple iCloud (CloudKit privato)</td>
+      <td>Apple iCloud (CloudKit privato); Google Firebase per l'account SVVF e il profilo</td>
     </tr>
     <tr>
       <td>Android</td>
@@ -155,9 +174,10 @@
   </table>
   <ul>
     <li>L'App non utilizza server propri e non archivia dati su sistemi esterni diversi da Apple iCloud, Google Firebase (compreso Google Analytics) e Google Calendar.</li>
-    <li>I dati sincronizzati sono accessibili esclusivamente dall'account dell'utente (ID Apple o account Google).</li>
-    <li>Le credenziali di accesso a Google restano solo sul dispositivo, gestite dalle librerie di Google, e servono a mantenere l'accesso; puoi revocarle in qualsiasi momento dal tuo account Google (punto 10).</li>
-    <li>Su Android il backup automatico di Google è disattivato: i dati dell'app non vengono copiati nel backup del telefono. Dopo una reinstallazione o su un nuovo telefono si recuperano accedendo con il proprio account Google.</li>
+    <li>I dati sincronizzati sono accessibili esclusivamente dall'account dell'utente (ID Apple per iCloud, account SVVF per Firebase).</li>
+    <li>Le credenziali di accesso (Apple, Google e account SVVF) restano solo sul dispositivo, gestite dalle librerie di Apple, Google e Firebase, e servono a mantenere l'accesso. L'accesso di SVVF al tuo account Google puoi revocarlo in qualsiasi momento (punto 10).</li>
+    <li>Su Android il backup automatico di Google è disattivato: i dati dell'app non vengono copiati nel backup del telefono. Dopo una reinstallazione o su un nuovo telefono si recuperano accedendo con il proprio account SVVF.</li>
+    <li>I dati dell'account SVVF restano finché non elimini l'account. Con «Elimina account», o con una richiesta per email, vengono cancellati l'account e tutti i dati nel cloud di Firebase.</li>
     <li>Google Analytics conserva i dati dei singoli eventi per circa 2 mesi e quelli collegati all'identificativo dell'installazione fino a circa 2 mesi dopo l'ultimo utilizzo dell'app; dopo restano solo i totali aggregati, per esempio il numero di utenti al giorno.</li>
     <li>Firebase Crashlytics conserva i rapporti sugli arresti anomali per 90 giorni.</li>
   </ul>
@@ -181,8 +201,8 @@
     Vengono inviati solo ai servizi necessari al funzionamento dell'app:
   </p>
   <ul>
-    <li><strong>Apple Inc.</strong> — per la sincronizzazione iCloud e per la ricerca del luogo di un evento con Mappe di Apple (iOS).</li>
-    <li><strong>Google LLC</strong> — per Google Calendar, Firebase Authentication, Firestore e Storage (Android), Firebase Crashlytics (iOS e Android), Google Analytics for Firebase (Android) e la ricerca del luogo di un evento con Google Places (Android).</li>
+    <li><strong>Apple Inc.</strong> — per la sincronizzazione iCloud e la ricerca del luogo di un evento con Mappe di Apple (iOS), e per l'accesso con Apple (iOS e Android).</li>
+    <li><strong>Google LLC</strong> — per Google Calendar, l'accesso con Google, Firebase Authentication e Firestore (iOS e Android; su iOS solo per l'account e il profilo), Firebase Storage (Android), Firebase Crashlytics e Google Analytics for Firebase (iOS e Android) e la ricerca del luogo di un evento con Google Places (Android).</li>
   </ul>
   <p>
     Per la ricerca del luogo vengono inviati solo il testo che scrivi e il luogo che scegli, per avere i suggerimenti e l'indirizzo.
@@ -239,7 +259,7 @@
       <td>Solo dalla pagina di Apple per scegliere con chi condividere un calendario</td>
     </tr>
   </table>
-  <p>Tutti i permessi vengono richiesti nel momento in cui servono e possono essere revocati dalle impostazioni del dispositivo. Fino alla versione 3.4, su Android la libreria di Google Analytics dichiara anche il permesso per l'ID pubblicità, che Android concede all'installazione senza chiederlo (vedi il punto 2.5); dalla versione 3.5 non c'è più.</p>
+  <p>Tutti i permessi vengono richiesti nel momento in cui servono e possono essere revocati dalle impostazioni del dispositivo. Su Android le versioni fino alla 3.4 dichiaravano anche il permesso per l'ID pubblicità, che Android concede all'installazione senza chiederlo; dalla versione 3.5 non c'è più (vedi il punto 2.5).</p>
 
   <h2>10. Diritti dell'utente</h2>
   <p>L'utente ha diritto di:</p>
@@ -248,9 +268,10 @@
       <a href="https://myaccount.google.com/permissions" target="_blank">https://myaccount.google.com/permissions</a>.</li>
     <li>Modificare o eliminare gli eventi direttamente dall'app.</li>
     <li>Disattivare la sincronizzazione cloud dalle impostazioni dell'app.</li>
+    <li>Uscire dall'account SVVF o eliminarlo dall'app: Impostazioni → Account SVVF → «Esci» o «Elimina account».</li>
     <li>Richiedere la cancellazione dei dati locali disinstallando l'app.</li>
     <li>Richiedere la cancellazione dell'account e dei dati cloud: come fare è spiegato nella pagina <a href="cancellazione-account.html">Cancellazione dell'account</a>.</li>
-    <li>Opporsi alle statistiche d'uso scrivendo a <a href="mailto:info@svvfapp.com">info@svvfapp.com</a> (dalla versione 3.5 anche spegnendole in Impostazioni → Aiuto &amp; Informazioni).</li>
+    <li>Opporsi alle statistiche d'uso spegnendo «Statistiche d'uso» in Impostazioni → Aiuto &amp; Informazioni, oppure scrivendo a <a href="mailto:info@svvfapp.com">info@svvfapp.com</a>.</li>
     <li>Esercitare i diritti previsti dal Regolamento UE 2016/679 (GDPR): accesso, rettifica, cancellazione, limitazione, portabilità e opposizione al trattamento, contattando <a href="mailto:info@svvfapp.com">info@svvfapp.com</a>.</li>
   </ul>
 
@@ -259,16 +280,17 @@
   <ul>
     <li><strong>Apple iCloud / CloudKit</strong> (iOS) — <a href="https://www.apple.com/legal/privacy/" target="_blank">Privacy Apple</a></li>
     <li><strong>Google Calendar API</strong> (iOS e Android) — <a href="https://policies.google.com/privacy" target="_blank">Privacy Google</a></li>
-    <li><strong>Google Firebase</strong> (Android: Authentication, Firestore, Storage, Crashlytics; iOS: Crashlytics) — <a href="https://firebase.google.com/support/privacy" target="_blank">Privacy Firebase</a></li>
-    <li><strong>Google Analytics for Firebase</strong> (Android) — <a href="https://policies.google.com/technologies/partner-sites?hl=it" target="_blank">Come Google utilizza le informazioni delle app che usano i suoi servizi</a></li>
+    <li><strong>Google Firebase</strong> (Android: Authentication, Firestore, Storage, Crashlytics; iOS: Authentication, Firestore, Crashlytics) — <a href="https://firebase.google.com/support/privacy" target="_blank">Privacy Firebase</a></li>
+    <li><strong>Google Analytics for Firebase</strong> (iOS e Android) — <a href="https://policies.google.com/technologies/partner-sites?hl=it" target="_blank">Come Google utilizza le informazioni delle app che usano i suoi servizi</a></li>
     <li><strong>Google Places</strong> (Android, ricerca del luogo) — <a href="https://policies.google.com/privacy" target="_blank">Privacy Google</a></li>
     <li><strong>Mappe di Apple</strong> (iOS, ricerca del luogo) — <a href="https://www.apple.com/legal/privacy/data/it/apple-maps/" target="_blank">Mappe di Apple e privacy</a></li>
     <li><strong>Google Sign-In</strong> (entrambe le piattaforme) — <a href="https://policies.google.com/privacy" target="_blank">Privacy Google</a></li>
+    <li><strong>Accedi con Apple</strong> (iOS e Android) — <a href="https://www.apple.com/legal/privacy/" target="_blank">Privacy Apple</a></li>
   </ul>
 
   <h2>12. Trasferimenti internazionali</h2>
   <p>
-    Il database (Firestore) si trova nell'Unione Europea, in Belgio e nei Paesi Bassi, e gli allegati (Firebase Storage) a Milano. L'accesso all'account (Firebase Authentication, Android) funziona solo da centri dati negli Stati Uniti; i rapporti sugli arresti anomali (Crashlytics) possono essere trattati anche fuori dall'Unione Europea.
+    Il database (Firestore) si trova nell'Unione Europea, in Belgio e nei Paesi Bassi, e gli allegati (Firebase Storage) a Milano. L'accesso all'account (Firebase Authentication, iOS e Android) funziona solo da centri dati negli Stati Uniti; i rapporti sugli arresti anomali (Crashlytics) possono essere trattati anche fuori dall'Unione Europea.
     L'uso dei servizi Google e Apple può comportare trasferimenti di dati al di fuori dello Spazio Economico Europeo.
     Tali trasferimenti avvengono nel rispetto delle garanzie previste dal GDPR, incluse le Clausole Contrattuali Standard adottate dai rispettivi provider.
     I dati di Google Analytics possono essere trattati da Google anche negli Stati Uniti, sulla base del Data Privacy Framework UE-USA, al quale Google aderisce, e, dove serve, delle Clausole Contrattuali Standard.
