@@ -46,7 +46,7 @@
 
 <body>
   <h1>Termini di Servizio</h1>
-  <p><strong>Ultimo aggiornamento:</strong> 19 novembre 2026</p>
+  <p><strong>Ultimo aggiornamento:</strong> 27 novembre 2026</p>
 
   <h2>1. Accettazione dei Termini</h2>
   <p>
@@ -64,7 +64,8 @@
   </p>
   <ul>
     <li><strong>Apple iCloud</strong> (versione iOS) — sincronizzazione automatica tramite CloudKit.</li>
-    <li><strong>Google Firebase</strong> (versione Android) — sincronizzazione facoltativa tramite accesso con account Google.</li>
+    <li><strong>Google Firebase</strong> (versione Android) — sincronizzazione facoltativa con l'account SVVF.</li>
+    <li><strong>Account SVVF</strong> (entrambe le versioni, dalla 3.5) — facoltativo, con accesso tramite Apple, Google o email.</li>
     <li><strong>Google Calendar</strong> (entrambe le versioni) — integrazione facoltativa per la gestione degli eventi.</li>
     <li><strong>Apple Calendar</strong> (solo iOS) — integrazione facoltativa tramite EventKit.</li>
   </ul>
@@ -75,7 +76,8 @@
   <h2>3. Requisiti di utilizzo</h2>
   <ul>
     <li>È necessario disporre di un dispositivo compatibile con iOS (16.0+) o Android (8.0+).</li>
-    <li>Per la sincronizzazione cloud è necessario un account Apple (iOS) o Google (Android).</li>
+    <li>Per la sincronizzazione cloud servono un ID Apple con iCloud (iOS) o un account SVVF (Android).</li>
+    <li>Se crei un account SVVF con email e password, sei responsabile di custodire la password.</li>
     <li>L'utente è responsabile delle informazioni inserite e delle operazioni effettuate.</li>
     <li>L'uso dell'App è consentito esclusivamente per scopi personali e leciti.</li>
   </ul>
@@ -106,19 +108,24 @@
   <h3>4.2 Sincronizzazione iCloud (solo iOS)</h3>
   <p>
     La versione iOS utilizza iCloud per mantenere sincronizzati eventi, preferenze e configurazioni sui dispositivi Apple associati allo stesso ID Apple.
-    I dati sincronizzati restano su iCloud. A Google vanno solo i rapporti sugli arresti anomali (Firebase Crashlytics) e, se colleghi Google Calendar, i dati del calendario, come spiegato nell'<a href="privacy.html">Informativa sulla Privacy</a>.
+    I dati sincronizzati restano su iCloud. A Google vanno i rapporti sugli arresti anomali (Firebase Crashlytics), le statistiche d'uso (Google Analytics, che puoi spegnere in Impostazioni → Aiuto &amp; Informazioni), l'account SVVF con il suo profilo, se lo crei, e i dati del calendario, se colleghi Google Calendar, come spiegato nell'<a href="privacy.html">Informativa sulla Privacy</a>.
   </p>
 
   <h3>4.3 Sincronizzazione Firebase (solo Android)</h3>
   <p>
-    La versione Android utilizza Google Firebase per la sincronizzazione cloud. L'accesso avviene tramite Google Sign-In ed è completamente facoltativo.
+    La versione Android utilizza Google Firebase per la sincronizzazione cloud. L'accesso avviene con l'account SVVF (punto 4.5) ed è completamente facoltativo.
     Senza login, l'App funziona normalmente con i dati salvati localmente sul dispositivo.
-    I dati sincronizzati sono archiviati su Firebase Firestore (gli allegati su Firebase Storage) e accessibili esclusivamente dall'account Google dell'utente.
+    I dati sincronizzati sono archiviati su Firebase Firestore (gli allegati su Firebase Storage) e accessibili esclusivamente dall'account SVVF dell'utente.
   </p>
 
   <h3>4.4 Apple Calendar (solo iOS)</h3>
   <p>
     L'App può accedere al Calendario Apple nativo per visualizzare gli eventi. Questa integrazione è facoltativa e richiede il permesso esplicito dell'utente tramite il sistema di autorizzazione iOS.
+  </p>
+
+  <h3>4.5 Account SVVF (iOS e Android)</h3>
+  <p>
+    Dalla versione 3.5 puoi creare un account SVVF con Apple, Google o email. È facoltativo: l'App funziona anche senza account («Continua senza account»). Su Android l'account serve per sincronizzare i dati; su iOS, per ora, contiene solo i dati dell'accesso e del profilo. Puoi uscire dall'account o eliminarlo in qualsiasi momento da Impostazioni → Account SVVF (vedi la pagina <a href="cancellazione-account.html">Cancellazione dell'account</a>).
   </p>
 
   <h2>5. Privacy e protezione dei dati</h2>
@@ -127,7 +134,7 @@
     I dati personali restano sotto il totale controllo dell'utente e vengono utilizzati solo per fornire le funzionalità dell'App.
   </p>
   <p>
-    Nessuna informazione viene usata per pubblicità o profilazione. Le statistiche d'uso (Android) e i rapporti sugli arresti anomali servono solo a far funzionare e migliorare l'App.
+    Nessuna informazione viene usata per pubblicità o profilazione. Le statistiche d'uso, che puoi spegnere in Impostazioni → Aiuto &amp; Informazioni, e i rapporti sugli arresti anomali servono solo a far funzionare e migliorare l'App.
     Maggiori dettagli sono disponibili nell'<a href="privacy.html">Informativa sulla Privacy</a>.
   </p>
 
